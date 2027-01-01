@@ -1,1 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>MARTUDECAS.PH — Producción Audiovisual</title>
+  <meta name="description" content="Martudecas.ph. Producción audiovisual, videoclips y proyectos creativos en Argentina.">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #090909;
+      --panel: #141414;
+      --white: #f5f3ef;
+      --muted: #999995;
+      --accent: #d8ff55;
+      --line: rgba(255,255,255,.13);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1160px, 88%);
+      margin: auto;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(9,9,9,.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-size: 12px;
+      color: #c4c4c0;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 11px 17px;
+      border-radius: 30px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      color: white;
+      border: 0;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 155px 0 90px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 35%, rgba(116,137,69,.18), transparent 42%),
+        linear-gradient(135deg,#090909 35%,#151713 100%);
+    }
+
+    .hero::after {
+      content: "M";
+      position: absolute;
+      right: -5%;
+      bottom: -27%;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(350px,65vw,850px);
+      line-height: 1;
+      font-weight: 700;
+      color: rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 27px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(58px,10vw,126px);
+      line-height: .91;
+      letter-spacing: -8px;
+      max-width: 950px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .hero-description {
+      margin-top: 35px;
+      color: #b5b5af;
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 490px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 35px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 23px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .button-primary {
+      background: var(--accent);
+      color: #10110a;
+    }
+
+    .button-primary:hover { transform: translateY(-4px); }
+
+    .button-outline {
+      border: 1px solid var(--line);
+      color: var(--white);
+    }
+
+    .section { padding: 110px 0; }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(37px,6vw,65px);
+      letter-spacing: -3px;
+      line-height: 1;
+    }
+
+    .section-heading p {
+      max-width: 320px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .project {
+      min-height: 330px;
+      border-radius: 9px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: end;
+      padding: 28px;
+      background: linear-gradient(145deg,#252a20,#111);
+      border: 1px solid var(--line);
+    }
+
+    .project:nth-child(2) {
+      background: linear-gradient(145deg,#34251f,#131313);
+    }
+
+    .project:nth-child(3) {
+      background: linear-gradient(145deg,#1d2930,#101010);
+    }
+
+    .project:nth-child(4) {
+      background: linear-gradient(145deg,#303027,#111);
+    }
+
+    .project::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 25%,rgba(255,255,255,.13),transparent 40%);
+      transition: .4s;
+    }
+
+    .project:hover::before { transform: scale(1.3); }
+
+    .project-content { position: relative; z-index: 1; }
+
+    .project small {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 10px;
+    }
+
+    .project h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 29px;
+      margin-top: 10px;
+    }
+
+    .project p {
+      color: #c1c1bb;
+      font-size: 12px;
+      margin-top: 7px;
+    }
+
+    .about {
+      background: #111;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(42px,6vw,70px);
+      letter-spacing: -4px;
+      line-height: 1;
+    }
+
+    .about h2 span { color: var(--accent); }
+
+    .about-text {
+      color: #aaa;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 15px;
+    }
+
+    .service {
+      padding: 30px 25px;
+      min-height: 210px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .service .number {
+      color: var(--accent);
+      font-size: 12px;
+    }
+
+    .service h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      margin: 35px 0 10px;
+    }
+
+    .service p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .casuales {
+      background:
+        radial-gradient(ellipse at 80% 50%,rgba(216,255,85,.12),transparent 40%),
+        #121510;
+    }
+
+    .casuales-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .casuales h2 {
+      font-family: 'Space Grotesk',sans-serif;
+      font-size: clamp(42px,7vw,76px);
+      letter-spacing: -4px;
+      line-height: 1;
+      margin: 17px 0;
+    }
+
+    .casuales p {
+      color: #aaa;
+      max-width: 490px;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .contact {
+      text-align: center;
+      padding: 125px 0;
+    }
+
+    .contact h2 {
+      font-family: 'Space Grotesk',sans-serif;
+      font-size: clamp(48px,9vw,100px);
+      letter-spacing: -6px;
+      line-height: .95;
+      margin-bottom: 25px;
+    }
+
+    .contact h2 span { color: var(--accent); }
+
+    .contact p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 auto 30px;
+      max-width: 430px;
+      line-height: 1.8;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .back-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      background: #171a11;
+      color: var(--accent);
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 50;
+    }
+
+    @media(max-width:800px) {
+      .menu-toggle { display: block; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: #101010;
+        padding: 25px 6%;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links.open { display: flex; }
+
+      h1 { letter-spacing: -4px; }
+
+      .projects, .about-grid { grid-template-columns: 1fr; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .section-heading, .casuales-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .project { min-height: 270px; }
+
+      .section { padding: 80px 0; }
+
+      .contact h2 { letter-spacing: -3px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a href="#inicio" class="logo">MARTUDECAS<span>.PH</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#inicio">Inicio</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#casuales">Casuales SM</a>
+      <a href="#contacto" class="nav-cta">Contacto ↗</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="eyebrow">Producción audiovisual · Argentina</div>
+      <h1>IMÁGENES<br>QUE <span>CUENTAN.</span></h1>
+      <p class="hero-description">
+        Ideas, música y emociones convertidas en piezas audiovisuales.
+        Un espacio creativo para contar historias a través del video.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#proyectos">Explorar proyectos ↗</a>
+        <a class="button button-outline" href="#sobre-mi">Conocer la marca</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="proyectos">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">01 / Portfolio</div>
+          <h2>UN MUNDO<br>EN MOVIMIENTO.</h2>
+        </div>
+        <p>Un espacio para reunir videoclips, producciones y proyectos audiovisuales.</p>
+      </div>
+
+      <div class="projects">
+        <article class="project">
+          <div class="project-content">
+            <small>01 · Música</small>
+            <h3>Videoclips</h3>
+            <p>Historias visuales al ritmo de la música.</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-content">
+            <small>02 · Eventos</small>
+            <h3>Experiencias</h3>
+            <p>Momentos que merecen ser contados.</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-content">
+            <small>03 · Marcas</small>
+            <h3>Contenido audiovisual</h3>
+            <p>Ideas creativas para comunicar.</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-content">
+            <small>04 · Creatividad</small>
+            <h3>Otros proyectos</h3>
+            <p>Exploración, edición y nuevas ideas.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="sobre-mi">
+    <div class="container about-grid">
+      <div>
+        <div class="eyebrow">02 / Detrás de la cámara</div>
+        <h2>CREATIVIDAD<br>SIN <span>FÓRMULAS.</span></h2>
+      </div>
+      <div class="about-text">
+        <p>
+          Martudecas.ph es un proyecto creativo independiente enfocado
+          en el mundo audiovisual.
+        </p>
+        <br>
+        <p>
+          Un camino en construcción, con interés por la música, las
+          imágenes, la edición y las nuevas formas de contar historias.
+        </p>
+        <br>
+        <p>
+          Cada proyecto es una oportunidad para experimentar y crear algo distinto.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="servicios">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">03 / Qué hacemos</div>
+          <h2>IDEAS EN<br>FORMATO VIDEO.</h2>
+        </div>
+        <p>Producción y creatividad audiovisual para diferentes proyectos.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service">
+          <span class="number">01 / MÚSICA</span>
+          <h3>Videoclips</h3>
+          <p>Propuestas audiovisuales para artistas y proyectos musicales.</p>
+        </article>
+
+        <article class="service">
+          <span class="number">02 / CONTENIDO</span>
+          <h3>Producción de video</h3>
+          <p>Contenido visual para marcas, productos y proyectos.</p>
+        </article>
+
+        <article class="service">
+          <span class="number">03 / POSTPRODUCCIÓN</span>
+          <h3>Edición</h3>
+          <p>Montaje y construcción visual de piezas audiovisuales.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section casuales" id="casuales">
+    <div class="container casuales-box">
+      <div>
+        <div class="eyebrow">04 / Proyecto independiente</div>
+        <h2>CASUALES<br>SAN MIGUEL.</h2>
+        <p>
+          Una mirada espontánea sobre las calles, las personas
+          y los momentos cotidianos de San Miguel.
+          Un proyecto con identidad propia.
+        </p>
+      </div>
+      <a href="#contacto" class="button button-primary">Conocer el proyecto ↗</a>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="container">
+      <div class="eyebrow">05 / Contacto</div>
+      <h2>HAGAMOS<br>ALGO <span>INCREÍBLE.</span></h2>
+      <p>
+        ¿Tenés una idea, un proyecto musical o una propuesta audiovisual?
+        Me gustaría conocerla.
+      </p>
+      <a href="mailto:" class="button button-primary" onclick="event.preventDefault(); alert('Próximamente agregaremos los datos de contacto de Martudecas.ph.');">
+        Hablemos de tu proyecto ↗
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <span>MARTUDECAS.PH © 2027</span>
+    <span>Producción audiovisual independiente · Argentina</span>
+    <a href="#inicio">VOLVER ARRIBA ↑</a>
+  </div>
+</footer>
+
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">↑</button>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
